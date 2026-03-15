@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>AJAN QERIMI | ZYRTARE 2026</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Outfit:wght@300;400;600;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        :root {
+            --primary: #FF0000;
+            --primary-rgb: 255, 0, 0;
+            --glass: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --bg: #020202;
+            --text-main: #FFFFFF;
+            --text-dim: rgba(255, 255, 255, 0.5);
+            --ease: cubic-bezier(0.2, 1, 0.3, 1);
+        }
+
+        /* --- Core Setup --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-font-smoothing: antialiased; }
+        html { scroll-behavior: smooth; }
+        body { 
+            background-color: var(--bg); 
+            color: var(--text-main); 
+            font-family: 'Outfit', sans-serif;
+            overflow-x: hidden;
+            width: 100%;
+        }
+
+        /* --- Background Liquid Mesh --- */
+        .liquid-bg {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1; background: var(--bg); overflow: hidden;
+        }
+        .blob {
+            position: absolute; width: 70vw; height: 70vw;
+            background: radial-gradient(circle, rgba(var(--primary-rgb), 0.15) 0%, transparent 70%);
+            border-radius: 50%; filter: blur(120px);
+            animation: move 22s infinite alternate ease-in-out;
+        }
+        .blob-1 { top: -15%; left: -10%; }
+        .blob-2 { bottom: -15%; right: -10%; animation-delay: -7s; }
+        @keyframes move {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(15%, 10%) scale(1.1); }
+        }
+
+        /* --- Professional Navigation --- */
+        header {
+            position: fixed; top: 20px; left: 0; width: 100%;
+            z-index: 1000; padding: 0 5%;
+        }
+        nav {
+            max-width: 1200px; margin: 0 auto;
+            background: rgba(10, 10, 10, 0.6);
+            backdrop-filter: blur(30px) saturate(180%);
+            -webkit-backdrop-filter: blur(30px) saturate(180%);
+            border: 1px solid var(--glass-border);
+            border-radius: 100px;
+            padding: 12px 30px;
+            display: flex; justify-content: space-between; align-items: center;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.7);
+        }
+        .logo { font-family: 'Syne'; font-weight: 800; font-size: 1.5rem; letter-spacing: -2px; }
+        .logo span { color: var(--primary); text-shadow: 0 0 15px rgba(var(--primary-rgb), 0.5); }
+        
+        .nav-links { display: flex; gap: 25px; list-style: none; }
+        .nav-links a { 
+            text-decoration: none; color: var(--text-dim); 
+            font-size: 0.8rem; font-weight: 700; text-transform: uppercase; 
+            transition: 0.3s var(--ease);
+        }
+        .nav-links a:hover { color: var(--text-main); letter-spacing: 1px; }
+
+        /* --- Hero Section --- */
+        .hero { min-height: 100vh; display: flex; align-items: center; padding: 140px 8% 60px; }
+        .hero-grid {
+            display: grid; grid-template-columns: 1fr 1fr;
+            width: 100%; gap: 60px; max-width: 1500px; margin: 0 auto;
+            align-items: center;
+        }
+        .hero-text h1 {
+            font-family: 'Syne'; font-size: clamp(3rem, 9vw, 8rem);
+            line-height: 0.85; text-transform: uppercase; font-weight: 800;
+        }
+        .hero-text h1 span { color: transparent; -webkit-text-stroke: 1.5px var(--text-main); display: block; }
+        .hero-text p { color: var(--text-dim); font-size: clamp(1.1rem, 2.5vw, 1.5rem); margin-top: 25px; max-width: 550px; font-weight: 300; }
+
+        /* --- MEGA 3D CARD (RIGHT) --- */
+        .card-wrap { perspective: 2500px; display: flex; justify-content: center; width: 100%; }
+        .card-3d {
+            width: 100%; max-width: 550px; aspect-ratio: 4/5;
+            position: relative; transform-style: preserve-3d;
+            transition: transform 1.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+            will-change: transform;
+        }
+        .card-face {
+            position: absolute; inset: 0; border-radius: 45px;
+            overflow: hidden; border: 1px solid var(--glass-border);
+            backface-visibility: hidden;
+            box-shadow: 0 50px 100px rgba(0,0,0,0.9);
+        }
+        .card-face img { width: 100%; height: 100%; object-fit: cover; }
+        .face-back { transform: rotateY(180deg); }
+
+        /* --- Professional Titles --- */
+        .section-title {
+            text-align: center; font-family: 'Syne'; 
+            font-size: clamp(2rem, 5vw, 3.5rem); 
+            text-transform: uppercase; margin-bottom: 50px;
+            letter-spacing: -2px;
+        }
+        .section-title span { color: var(--primary); }
+
+        /* --- Statistikat Grid --- */
+        .stats { padding: 60px 8%; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; max-width: 1500px; margin: 0 auto; }
+        .stat-item {
+            background: var(--glass); backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border); border-radius: 35px;
+            padding: 45px 15px; text-align: center; transition: 0.5s var(--ease);
+        }
+        .stat-item:hover { transform: translateY(-12px); border-color: var(--primary); background: rgba(255,255,255,0.06); }
+        .stat-item h2 { font-family: 'Syne'; font-size: clamp(3rem, 6vw, 4.5rem); line-height: 1; letter-spacing: -3px; }
+        .stat-item p { color: var(--text-dim); font-weight: 800; text-transform: uppercase; letter-spacing: 3px; font-size: 0.7rem; margin-top: 10px; }
+
+        /* --- Historia e Transferimeve (Timeline) --- */
+        .career { padding: 100px 8%; background: rgba(255,255,255,0.01); }
+        .career-card {
+            background: var(--glass); border: 1px solid var(--glass-border);
+            border-radius: 45px; padding: 40px; margin: 0 auto 30px;
+            display: flex; align-items: center; gap: 50px; max-width: 1100px;
+            transition: 0.5s var(--ease);
+        }
+        .career-card:hover { transform: scale(1.02); border-color: var(--primary); }
+        .career-card img { width: 130px; height: 130px; border-radius: 30px; object-fit: cover; border: 1px solid var(--glass-border); }
+        .career-card h3 { font-family: 'Syne'; font-size: clamp(1.8rem, 4vw, 2.8rem); color: var(--primary); }
+        .career-card .tag { color: #FFD700; font-weight: 900; letter-spacing: 2px; font-size: 0.8rem; margin-bottom: 10px; display: block; }
+
+        /* --- Galeria e Momenteve (Symmetry) --- */
+        .gallery { padding: 100px 8%; }
+        .gallery-grid {
+            display: grid; grid-template-columns: repeat(4, 1fr);
+            gap: 20px; max-width: 1500px; margin: 0 auto;
+        }
+        .gallery-item {
+            aspect-ratio: 4/5; border-radius: 35px; overflow: hidden;
+            border: 1px solid var(--glass-border); transition: 0.7s var(--ease);
+        }
+        .gallery-item:hover { transform: scale(0.96); filter: brightness(1.1) saturate(1.2); }
+        .gallery-item img { width: 100%; height: 100%; object-fit: cover; }
+
+        /* --- Footer --- */
+        footer { padding: 100px 8% 50px; background: #000; border-top: 1px solid var(--glass-border); }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 60px; max-width: 1500px; margin: 0 auto; }
+        .footer-col h4 { font-family: 'Syne'; color: var(--primary); margin-bottom: 25px; font-size: 1.2rem; text-transform: uppercase; }
+        .footer-col p { color: var(--text-dim); margin-bottom: 12px; font-size: 0.9rem; }
+
+        /* --- Breakpoints --- */
+        @media (max-width: 992px) {
+            .hero-grid { grid-template-columns: 1fr; text-align: center; }
+            .nav-links { display: none; }
+            .stats { grid-template-columns: repeat(2, 1fr); padding: 40px 5%; }
+            .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+            .career-card { flex-direction: column; text-align: center; padding: 30px; gap: 20px; }
+            .card-3d { max-width: 100%; }
+        }
+
+        /* --- Reveal --- */
+        .reveal { opacity: 0; transform: translateY(40px); transition: 1.2s var(--ease); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+    </style>
+</head>
+<body>
+
+    <div class="liquid-bg">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    <header>
+        <nav>
+            <div class="logo">AJAN <span>17</span></div>
+            <ul class="nav-links">
+                <li><a href="#home">Kreu</a></li>
+                <li><a href="#stats">Statistikat</a></li>
+                <li><a href="#career">Transferimet</a></li>
+                <li><a href="#gallery">Galeria</a></li>
+            </ul>
+            <button class="btn-goal" onclick="fireConfetti()" style="background: var(--primary); color: #fff; border: none; padding: 10px 20px; border-radius: 50px; font-weight: 900; cursor: pointer;">GOL! ⚽</button>
+        </nav>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="hero-grid">
+            <div class="hero-text">
+                <h1 class="reveal">SULMUESI<span>ELITAR</span></h1>
+                <p class="reveal">Ajan Qerimi — Arkitekti i sulmit të HNK Gorica. Talenti elitar i Kosovës që po përcakton standardet e futbollit evropian në vitin 2026.</p>
+                <div class="reveal" style="margin-top: 35px; display: flex; gap: 20px; justify-content: center;">
+                    <span style="color: var(--primary); font-weight: 900; letter-spacing: 2px;">🇽🇰 KOSOVË</span>
+                    <span style="color: var(--primary); font-weight: 900; letter-spacing: 2px;">🇭🇷 HNK GORICA</span>
+                </div>
+            </div>
+
+            <div class="card-wrap reveal">
+                <div class="card-3d" id="infiniteCard">
+                    <div class="card-face face-front">
+                        <img src="5.jpg" id="imgFront" alt="Ajan Qerimi">
+                    </div>
+                    <div class="card-face face-back">
+                        <img src="1.jpg" id="imgBack" alt="Ajan Kariera">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <h2 class="section-title reveal" id="stats">ANALIZA E <span>PERFORMANCËS</span></h2>
+    <section class="stats">
+        <div class="stat-item reveal">
+            <p>Ndeshje</p>
+            <h2>14</h2>
+        </div>
+        <div class="stat-item reveal" style="border-color: var(--primary); background: rgba(var(--primary-rgb), 0.05);">
+            <p>Gola</p>
+            <h2 style="color: var(--primary);">17</h2>
+        </div>
+        <div class="stat-item reveal">
+            <p>Asiste</p>
+            <h2>8</h2>
+        </div>
+        <div class="stat-item reveal">
+            <p>Rating</p>
+            <h2 style="color: #FFD700;">9.9</h2>
+        </div>
+    </section>
+
+    <h2 class="section-title reveal" id="career">HISTORIA E <span>TRANSFERIMEVE</span></h2>
+    <section class="career">
+        <div class="career-card reveal">
+            <img src="grad.jpg" alt="NK Gradici">
+            <div>
+                <span class="tag">SEZONI 2024 - 2025</span>
+                <h3>NK GRADIĆI</h3>
+                <p>Performancë fenomenale me 16 gola në 13 ndeshje. Zbulimi i vitit në Kroaci dhe fillimi i trajektores elitare.</p>
+            </div>
+        </div>
+        <div class="career-card reveal">
+            <img src="Gorica.jpg" alt="HNK Gorica">
+            <div>
+                <span class="tag">SEZONI 2025 - 2026</span>
+                <h3>HNK GORICA</h3>
+                <p>Transferimi elitar. Pika referuese e klubit në elitën e futbollit Kroat dhe lideri i padiskutueshëm i sulmit.</p>
+            </div>
+        </div>
+    </section>
+
+    <h2 class="section-title reveal" id="gallery">GALERIA E <span>MOMENTEVE</span></h2>
+    <section class="gallery">
+        <div class="gallery-grid">
+            <div class="gallery-item reveal"><img src="1.jpg" alt="1"></div>
+            <div class="gallery-item reveal"><img src="2.jpg" alt="2"></div>
+            <div class="gallery-item reveal"><img src="3.jpg" alt="3"></div>
+            <div class="gallery-item reveal"><img src="5.jpg" alt="5"></div>
+            <div class="gallery-item reveal"><img src="6.jpg" alt="6"></div>
+            <div class="gallery-item reveal"><img src="7.jpg" alt="7"></div>
+            <div class="gallery-item reveal"><img src="8.jpg" alt="8"></div>
+            <div class="gallery-item reveal"><img src="9.jpg" alt="9"></div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>Detajet Teknike</h4>
+                <p>Lindur: 29 Maj 2017</p>
+                <p>Pozicioni: Sulmues (ST)</p>
+                <p>Kombësia: Kosovar 🇽🇰</p>
+            </div>
+            <div class="footer-col">
+                <h4>Informacion Kontakti</h4>
+                <p>Lokacioni: Gjilan, Kosovë</p>
+                <p>Tel: +383 44 543 506</p>
+                <div style="display: flex; gap: 20px; margin-top: 20px;">
+                    <a href="https://www.tiktok.com/@ajanqerimi17" target="_blank" style="color: #fff; font-size: 1.5rem;"><i class="fab fa-tiktok"></i></a>
+                   
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Statusi i Klubit</h4>
+                <p>Klubi: HNK Gorica</p>
+                <p>Liga: Prva HNL (Kroaci)</p>
+                <p>Viti: 2026</p>
+            </div>
+        </div>
+        <p style="text-align: center; margin-top: 80px; opacity: 0.15; font-size: 0.75rem; letter-spacing: 2px;">&copy; 2026 AJAN QERIMI | LOJTAR ELITAR NGA KOSOVA</p>
+    </footer>
+
+    <script>
+        // --- Infinite Photo Cycle (8 Photos) ---
+        const photos = ['1.jpg', '2.jpg', '3.jpg', '5.jpg', '6.jpg', '7.jpg', '8.jpg', '9.jpg'];
+        const card = document.getElementById('infiniteCard');
+        const imgFront = document.getElementById('imgFront');
+        const imgBack = document.getElementById('imgBack');
+        let index = 0;
+        let isFlipped = false;
+
+        setInterval(() => {
+            isFlipped = !isFlipped;
+            index = (index + 1) % photos.length;
+            if (isFlipped) {
+                imgBack.src = photos[index];
+                card.style.transform = 'rotateY(180deg) scale(1.05)';
+            } else {
+                imgFront.src = photos[index];
+                card.style.transform = 'rotateY(0deg) scale(1)';
+            }
+        }, 2500);
+
+        // --- Confetti Effect ---
+        function fireConfetti() {
+            confetti({ particleCount: 200, spread: 70, origin: { y: 0.6 }, colors: ['#FF0000', '#FFFFFF', '#000000'] });
+        }
+
+        // --- Intersection Observer Reveal ---
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('active'); });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
